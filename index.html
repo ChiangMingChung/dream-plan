@@ -349,18 +349,20 @@ body.has-pointer .glow{opacity:1}
 .tstat span.t-lab{flex:1;font-family:var(--cjk);font-size:13.5px;color:#d9d3c8;letter-spacing:.06em;line-height:1.6}
 .tstat a{margin-top:10px;font-size:11.5px;color:var(--dim);transition:color .2s}
 .tstat a:hover{color:var(--gold)}
-.trend-strip{margin-top:22px;border:1px solid var(--line);background:var(--bg-2);padding:22px 28px 16px}
-.trend-strip-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.trend-strip{margin-bottom:18px;border:1px solid var(--line);background:var(--bg-2);padding:18px 22px 20px}
+.trend-strip-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
 .trend-strip-head h4{margin:0;font-family:var(--cjk);font-weight:400;font-size:14px;letter-spacing:.24em;color:var(--gold)}
 .trend-strip-head button{background:none;border:0;color:var(--muted);font-family:var(--cjk);font-size:13px;letter-spacing:.12em;cursor:pointer;padding:0}
 .trend-strip-head button:hover{color:var(--gold)}
-.trend-strip .news-list{border-top:0}
-.trend-strip .news-item{grid-template-columns:72px 1fr;padding:14px 0;gap:16px}
-.trend-strip .news-item:last-child{border-bottom:0}
-.trend-strip .news-title{font-size:15px;margin:2px 0 4px}
-.trend-strip .news-item p{font-size:13px}
+.trend-strip .news-list{border-top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trend-strip .news-item{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.trend-strip .news-item:hover{border-color:#e2aa5866}
+.trend-strip .news-tag{margin:0;font-size:11px;padding:2px 8px}
+.trend-strip .news-meta{font-size:13px}
+.trend-strip .news-title{font-size:14.5px;line-height:1.6;margin:2px 0 4px}
+.trend-strip .news-item p{font-size:12.5px;line-height:1.75}
 @media(max-width:1000px){.trend-stats{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.trend{padding:28px 20px}.trend-strip{padding:20px 18px 10px}.trend-strip .news-item{grid-template-columns:1fr;gap:6px}}
+@media(max-width:700px){.trend{padding:28px 20px}.trend-strip{padding:16px 0 16px 16px}.trend-strip-head{padding-right:16px}.trend-strip .news-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-right:16px;scrollbar-width:none}.trend-strip .news-list::-webkit-scrollbar{display:none}.trend-strip .news-item{flex:0 0 82%;scroll-snap-align:start}}
 @media(max-width:700px){.news-item{grid-template-columns:1fr;gap:10px;padding:22px 0}.news-cta{align-self:start}}
 .i-cta{font-size:13px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
 .faq{border-top:1px solid var(--line)}
@@ -777,7 +779,7 @@ document.documentElement.classList.add('js');
  trendFilter('all');
  var STRIP={retire:{cats:['fin'],f:'fin',t:'退休相關趨勢'},gap:{cats:['med','ltc'],f:'med',t:'醫療・長照相關趨勢'},policy:{cats:['med','tax'],f:'all',t:'保單相關趨勢'},tax:{cats:['tax'],f:'tax',t:'稅務相關趨勢'}};
  Object.keys(STRIP).forEach(function(k){var cfg=STRIP[k],pnl=$('tool-'+k);if(!pnl)return;var list=NEWS.filter(function(n){return cfg.cats.indexOf(n.c)>=0}).slice(0,3);
-  var d=document.createElement('div');d.className='trend-strip';d.innerHTML='<div class="trend-strip-head"><h4>'+cfg.t+'</h4><button type="button" data-trend="'+cfg.f+'">看全部時事趨勢 →</button></div><ul class="news-list">'+list.map(function(n){return newsHTML(n,0)}).join('')+'</ul>';pnl.appendChild(d)});
+  var d=document.createElement('div');d.className='trend-strip';d.innerHTML='<div class="trend-strip-head"><h4>'+cfg.t+'</h4><button type="button" data-trend="'+cfg.f+'">看全部時事趨勢 →</button></div><ul class="news-list">'+list.map(function(n){return newsHTML(n,0)}).join('')+'</ul>';pnl.insertBefore(d,pnl.firstChild)});
  document.addEventListener('click',function(e){var b=e.target.closest('[data-trend]');if(!b)return;showTool('tab-trend');trendFilter(b.dataset.trend);var t=$('tools');if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})});
  // ===== insights count-up =====
  function fmtCount(v,f){return f==='pct'?v.toFixed(2):f==='dec'?v.toFixed(1):f==='dec2'?v.toFixed(2):f==='int'?nf(v):String(Math.round(v))}
