@@ -695,7 +695,7 @@ document.documentElement.classList.add('js');
  document.querySelectorAll('.count').forEach(function(el){if(cio){el.textContent=fmtCount(el.dataset.fmt==='year'?+el.dataset.count-30:0,el.dataset.fmt);cio.observe(el)}});
 
  // ===== booking form =====
- var BOOKING_URL=''; // 部署 Google Apps Script 後填入網址
+ var BOOKING_URL='https://script.google.com/macros/s/AKfycbzLc_ank8deJZQehdZVQb0B0rMNuNo3AVRNggkAkkLfB3nd7dAudBR9R2QmNzjmu5wViA/exec';
  function toolSummary(){var q=function(id){var el=$(id);return el?el.textContent.trim():''};var lines=[];
   lines.push('【退休】目前 '+$('c-age').value+' 歲、'+$('c-retire').value+' 歲退休、規劃到 '+$('c-end').value+' 歲，月生活費 '+nf(+$('c-month').value)+'；要準備 NT$ '+q('r-total')+'，每月存 '+q('r-save'));
   lines.push('【保障】家庭保障缺口 NT$ '+q('r-gap')+'，長照缺口 '+q('r-ltc'));
