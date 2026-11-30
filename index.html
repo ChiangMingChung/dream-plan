@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>夢想實現計畫｜DREAM PLAN</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#060708">
+<meta name="apple-mobile-web-app-title" content="夢想實現計畫">
 <meta name="description" content="把想過的生活，換算成今天就能開始的一步。退休準備、保障規劃、保單整理、稅務傳承，一對一陪你規劃。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +31,14 @@ img{max-width:100%;display:block}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.08em}
 .logo i{font-style:italic;color:var(--gold);font-weight:500;margin:0 2px}
+.logo{display:inline-flex;align-items:center;gap:13px;line-height:1}
+.logo .mk{flex:none;width:42px;height:42px;border-radius:9px;background:radial-gradient(120% 90% at 30% 15%,#1b1d22,#060708);box-shadow:inset 0 0 0 1px #2a2d33;position:relative;display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:-.02em;color:var(--text);transition:box-shadow .3s}
+.logo .mk::before{content:"";position:absolute;inset:3px;border:1px solid #e2aa588c;border-radius:6px}
+.logo .mk i{font-size:14px;margin:0 0 0 1px}
+.logo:hover .mk{box-shadow:inset 0 0 0 1px #e2aa58,0 0 18px #e2aa5833}
+.logo .wm{display:flex;flex-direction:column;gap:6px}
+.logo .wm>span{color:var(--text)}
+.logo .wm small{font-family:var(--cjk);font-size:10.5px;font-weight:400;letter-spacing:.62em;color:var(--muted);margin-right:-.62em}
 .nav ul{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
 .nav ul a{font-family:var(--cjk);font-size:14px;letter-spacing:.2em;color:#d9d3c8;transition:color .2s}
 .menu-btn{font-family:var(--cjk)!important;letter-spacing:.3em!important}
@@ -356,6 +370,8 @@ body.has-pointer .glow{opacity:1}
 @media(max-width:700px){
  .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:#060708f5;border-bottom:1px solid var(--line);padding:10px 0 20px;display:none}
  .nav ul.open{display:flex}
+ .hero h1{font-size:11vw;letter-spacing:.1em;margin-right:-.1em;white-space:nowrap}
+ .logo{font-size:20px;gap:10px}.logo .mk{width:36px;height:36px;font-size:15px}.logo .mk i{font-size:12px}.logo .wm small{font-size:9.5px;letter-spacing:.5em;margin-right:-.5em}
  .nav ul li{padding:12px 0}
  .menu-btn{display:block}
  .stats{grid-template-columns:1fr 1fr}
@@ -367,7 +383,7 @@ body.has-pointer .glow{opacity:1}
 <div class="progress" id="progress" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div>
 <header class="nav" id="nav">
  <div class="wrap">
-  <a class="logo" href="#top" aria-label="夢想實現計畫 首頁">DREAM<i>&amp;</i>PLAN</a>
+  <a class="logo" href="#top" aria-label="夢想實現計畫 首頁"><span class="mk" aria-hidden="true">D<i>&amp;</i>P</span><span class="wm"><span>DREAM<i>&amp;</i>PLAN</span><small>夢想實現計畫</small></span></a>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">選單</button>
   <ul id="menu">
    <li><a href="#services">服務項目</a></li>
@@ -579,7 +595,7 @@ body.has-pointer .glow{opacity:1}
 <footer>
  <div class="wrap">
   <div class="foot">
-   <div><a class="logo" href="#top">DREAM<i>&amp;</i>PLAN</a><p class="cjk" style="margin:12px 0 0">夢想實現計畫——把想過的生活，換算成今天就能開始的一步。</p></div>
+   <div><a class="logo" href="#top"><span class="mk" aria-hidden="true">D<i>&amp;</i>P</span><span class="wm"><span>DREAM<i>&amp;</i>PLAN</span><small>夢想實現計畫</small></span></a><p class="cjk" style="margin:12px 0 0">夢想實現計畫——把想過的生活，換算成今天就能開始的一步。</p></div>
    <div><h4>服務項目</h4><ul class="cjk"><li><a href="#tools" data-goto="retire">退休規劃</a></li><li><a href="#tools" data-goto="gap">保障規劃</a></li><li><a href="#tools" data-goto="policy">保單整理</a></li><li><a href="#tools" data-goto="tax">稅務傳承</a></li></ul></div>
    <div><h4>聯絡方式</h4><ul class="cjk"><li class="placeholder">LINE：待提供</li><li class="placeholder">Email：待提供</li><li class="placeholder">服務地區：待提供</li></ul></div>
   </div>
