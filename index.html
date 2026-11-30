@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夢想實現計畫｜DREAM PLAN</title>
+<meta name="description" content="把想過的生活，換算成今天就能開始的一步。退休準備、保障規劃、保單整理、稅務傳承，一對一陪你規劃。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060708;--bg-2:#0c0d10;--panel:#111317;--line:#23262c;--text:#f2eee7;--muted:#a59e92;--dim:#6f6a62;--gold:#e2aa58;--gold-2:#c39553;--serif:"Cormorant Garamond",Georgia,serif;--body:"Lora","Noto Sans TC",Georgia,serif;--cjk:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+.spaced{letter-spacing:.5em;margin-right:-.5em}
+.cjk{font-family:var(--cjk)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:#060708e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.08em}
+.logo i{font-style:italic;color:var(--gold);font-weight:500;margin:0 2px}
+.nav ul{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--cjk);font-size:14px;letter-spacing:.2em;color:#d9d3c8;transition:color .2s}
+.menu-btn{font-family:var(--cjk)!important;letter-spacing:.3em!important}
+.nav ul a:hover{color:var(--gold)}
+.btn-gold{display:inline-block;background:var(--gold);color:#16110a!important;padding:9px 18px;border-radius:3px;font-size:13px;letter-spacing:.14em;transition:background .2s,transform .2s}
+.btn-gold:hover{background:#efbd70;transform:translateY(-1px)}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font:inherit;font-size:13px;letter-spacing:.2em}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-10%;z-index:-2;background:
+ radial-gradient(38% 30% at 22% 72%,#e2aa5833,transparent 70%),
+ radial-gradient(26% 22% at 78% 64%,#5d7fa633,transparent 70%),
+ radial-gradient(18% 14% at 64% 82%,#e2aa5826,transparent 70%),
+ radial-gradient(60% 45% at 50% 105%,#3a2a1555,transparent 70%),
+ linear-gradient(180deg,#050607 0%,#08090b 55%,#0d0b09 100%);animation:drift 24s ease-in-out infinite alternate}
+.lights{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.lights span{position:absolute;border-radius:50%;filter:blur(10px);opacity:.55;animation:float 14s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 35%,#000000b0 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate3d(2%,-2%,0) scale(1.05)}}
+@keyframes float{to{transform:translate3d(18px,-26px,0)}}
+.hero h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(52px,10vw,128px);line-height:1;letter-spacing:.14em;margin-right:-.14em}
+.hero h1 i{font-style:italic;color:var(--gold);font-size:.6em;vertical-align:.12em;margin:0 .06em;letter-spacing:0}
+.hero .sub{margin:22px 0 0;font-size:14px;color:#d9d3c8}
+.rule{width:56px;height:1px;background:var(--gold-2);margin:30px auto}
+.hero .kicker{font-family:var(--serif);font-size:12px;letter-spacing:.42em;color:var(--dim)}
+.hero p.lead{margin:12px 0 0;font-size:16px;line-height:2}
+.hero p.lead span{color:var(--muted)}
+.btn-ghost{display:inline-block;margin-top:34px;padding:13px 34px;border:1px solid #f2eee766;color:var(--text);font-size:14px;transition:border-color .25s,color .25s,background .25s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:#e2aa580d}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:18px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:130px 0}
+.sec-head{text-align:center;margin-bottom:64px}
+.sec-head .en{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold);letter-spacing:.06em}
+.sec-head h2{margin:8px 0 0;font-family:var(--cjk);font-weight:400;font-size:clamp(26px,3.4vw,36px);letter-spacing:.36em;margin-right:-.36em}
+.sec-head p{max-width:560px;margin:18px auto 0;color:var(--muted);font-size:15px}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;padding:44px 34px 36px;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);transition:border-color .35s,transform .35s}
+.card:hover{border-color:#e2aa5866;transform:translateY(-4px)}
+.card .no{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.2em}
+.card h3{margin:16px 0 2px;font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:.02em}
+.card .zh{font-family:var(--cjk);font-size:14px;letter-spacing:.3em;color:#d9d3c8}
+.card p{margin:20px 0 26px;color:var(--muted);font-size:14.5px;line-height:1.95}
+.card a{font-size:13px;letter-spacing:.2em;color:var(--gold);border-bottom:1px solid #e2aa5855;padding-bottom:3px}
+
+/* band */
+.band{height:62vh;min-height:380px;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;border-block:1px solid var(--line)}
+.band:before{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(30% 50% at 30% 50%,#e2aa5822,transparent 70%),radial-gradient(30% 50% at 72% 45%,#5d7fa61f,transparent 70%),#08090b}
+.band blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(28px,4.4vw,52px);line-height:1.3;max-width:900px;padding:0 24px}
+.band .zh{display:block;margin-top:22px;font-family:var(--cjk);font-style:normal;font-size:15px;color:var(--muted);letter-spacing:.3em}
+
+/* quick check */
+.check{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border:1px solid var(--line);background:var(--bg-2)}
+.check form{padding:44px 40px;border-right:1px solid var(--line);display:grid;gap:22px;align-content:start}
+input,select,button,output{font-variant-numeric:lining-nums}
+.field label{display:flex;justify-content:space-between;font-family:var(--cjk);font-size:13px;letter-spacing:.14em;color:#d9d3c8}
+.field label output{font-family:var(--serif);font-size:20px;color:var(--gold);letter-spacing:0}
+.field input[type=range]{width:100%;margin-top:10px;accent-color:var(--gold)}
+.result{padding:44px 44px;display:flex;flex-direction:column;justify-content:center}
+.result .label{font-family:var(--cjk);font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.result .big{font-family:var(--serif);font-size:clamp(40px,5vw,60px);line-height:1.1;color:var(--text);margin:8px 0 6px}
+.result .big small{font-size:.42em;color:var(--muted);margin-right:6px}
+.result .explain{color:var(--muted);font-size:14px;margin:0 0 26px}
+.result .pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.result .pair div{padding:18px 0 0}
+.result .pair div+div{padding-left:22px;border-left:1px solid var(--line)}
+.result .pair b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;color:var(--gold)}
+.result .note{margin:22px 0 0;font-size:12px;color:var(--dim);line-height:1.8}
+.result .btn-gold{align-self:flex-start;margin-top:26px}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.portrait{aspect-ratio:4/5;border:1px solid var(--line);background:radial-gradient(60% 50% at 50% 35%,#e2aa581f,transparent 70%),linear-gradient(180deg,#14161a,#0a0b0d);display:grid;place-items:center;color:var(--dim);font-family:var(--cjk);font-size:13px;letter-spacing:.3em;text-align:center}
+.about h2{margin:6px 0 4px;font-family:var(--cjk);font-weight:400;font-size:34px;letter-spacing:.24em}
+.about .en{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.about .tag{color:#d9d3c8;font-family:var(--cjk);letter-spacing:.12em;margin:0 0 22px}
+.about p{color:var(--muted);font-size:15px;line-height:2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid var(--line)}
+.stats div{padding:20px 0 0}
+.stats b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1}
+.stats span{font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:34px 26px 0 0}
+.step .n{font-family:var(--serif);font-size:54px;line-height:1;color:transparent;-webkit-text-stroke:1px #e2aa5899}
+.step h3{margin:14px 0 2px;font-family:var(--cjk);font-weight:400;font-size:19px;letter-spacing:.2em}
+.step .en{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:15px}
+.step p{color:var(--muted);font-size:14px;margin:12px 0 0}
+
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.voice{padding:30px;border:1px solid var(--line);background:var(--bg-2)}
+.voice q{display:block;font-size:15px;line-height:1.95;color:#d9d3c8;quotes:"「" "」"}
+.voice .who{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;color:var(--muted)}
+.voice .who i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2a2d33,#15171b);border:1px solid var(--line)}
+.placeholder{outline:1px dashed #e2aa5855;outline-offset:4px}
+
+/* cta */
+.cta{text-align:center;padding:140px 0 110px;overflow:hidden;isolation:isolate}
+.cta:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 50% 100%,#e2aa581c,transparent 70%)}
+.cta h2{margin:0;font-family:var(--cjk);font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:.4em;margin-right:-.4em}
+.cta .en{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px}
+.cta p{color:var(--muted);max-width:520px;margin:20px auto 0}
+.cta .btns{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.cta .btns .btn-ghost,.cta .btns .btn-gold{margin:0;padding:13px 32px;font-size:14px}
+.marquee{margin-top:90px;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;padding:16px 0;animation:marquee 40s linear infinite;font-family:var(--serif);font-size:18px;letter-spacing:.24em;color:var(--muted)}
+.marquee em{font-style:normal;color:var(--gold);margin:0 22px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 36px;font-size:13px;color:var(--dim)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot h4{margin:0 0 12px;font-family:var(--cjk);font-weight:400;font-size:14px;letter-spacing:.24em;color:#d9d3c8}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a:hover{color:var(--gold)}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;line-height:1.9}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+
+
+/* ===== motion ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold-2),var(--gold));z-index:30}
+.glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,#e2aa5814,transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .5s}
+body.has-pointer .glow{opacity:1}
+.hero-inner{will-change:transform,opacity}
+.lights{transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.js .nav{animation:fade-down 1s ease .2s both}
+.js .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(10px);animation:ch-in 1.3s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(.3s + var(--i)*.075s)}
+.js .hero .sub{animation:track-in 1.8s cubic-bezier(.22,.61,.36,1) 1.1s both}
+.js .hero .rule{animation:rule-in 1.2s cubic-bezier(.65,0,.35,1) 1.6s both}
+.js .hero .kicker{animation:up-in 1s ease 1.9s both}
+.js .hero .lead{animation:up-in 1s ease 2.1s both}
+.js .hero .btn-ghost{animation:up-in 1s ease 2.4s both}
+.js .scroll-hint{animation:up-in 1s ease 2.8s both,bob 2.4s ease-in-out 3.8s infinite}
+@keyframes ch-in{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes track-in{from{opacity:0;letter-spacing:1.4em}to{opacity:1;letter-spacing:.5em}}
+@keyframes rule-in{from{transform:scaleX(0)}}
+@keyframes up-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade-down{from{opacity:0;transform:translateY(-12px)}}
+.js .reveal{transition-delay:calc(var(--d,0)*130ms)}
+.sec-head h2:after{content:"";display:block;width:44px;height:1px;background:var(--gold-2);margin:20px auto 0;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.65,0,.35,1) .35s}
+.js .sec-head.in h2:after,.sec-head h2:after{transform:scaleX(1)}
+.js .sec-head h2:after{transform:scaleX(0)}
+.js .sec-head.in h2:after{transform:scaleX(1)}
+.card{overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),#e2aa581f,transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover:before{opacity:1}
+.card:after{content:"";position:absolute;left:0;top:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.card:hover:after{transform:scaleX(1)}
+.band .w{display:inline-block;opacity:.1;filter:blur(4px);transition:opacity .8s ease,filter .8s ease;transition-delay:calc(var(--i)*110ms)}
+.band blockquote.in .w{opacity:1;filter:none}
+.band blockquote .zh{transition:opacity 1s ease 1s}
+.js .band blockquote:not(.in) .zh{opacity:0}
+.step .n{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;transition:background-position 1.6s cubic-bezier(.65,0,.35,1);transition-delay:calc(.3s + var(--d,0)*150ms)}
+.step.in .n,html:not(.js) .step .n{background-position:0 0}
+.result .big{transition:color .4s}
+.result .big.bump{color:var(--gold)}
+.btn-gold,.btn-ghost{position:relative;overflow:hidden}
+.btn-gold:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn-gold:hover:after{left:130%}
+@media(prefers-reduced-motion:reduce){.js .hero h1 .ch{opacity:1;transform:none;filter:none}.band .w{opacity:1;filter:none}.js .band blockquote:not(.in) .zh{opacity:1}.step .n{background-position:0 0}.js .sec-head h2:after{transform:scaleX(1)}.glow{display:none}}
+
+/* ===== v2: tools, stages, insights, faq ===== */
+.narrow{width:min(860px,calc(100% - 48px))}
+.cards-4{grid-template-columns:repeat(4,1fr);gap:18px}
+.cards-4 .card{padding:38px 26px 32px}
+.cards-4 .card h3{font-size:28px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-bottom:0}
+.tabs button{position:relative;background:transparent;border:0;border-left:1px solid var(--line);color:var(--muted);font-family:var(--cjk);font-size:15px;letter-spacing:.2em;padding:20px 10px;cursor:pointer;transition:color .3s,background .3s}
+.tabs button:first-child{border-left:0}
+.tabs button span{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--dim);margin-bottom:2px;transition:color .3s}
+.tabs button:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{color:var(--text);background:var(--bg-2)}
+.tabs button[aria-selected="true"] span{color:var(--gold)}
+.tabs button[aria-selected="true"]:after{transform:scaleX(1)}
+.tool{animation:tool-in .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes tool-in{from{opacity:0;transform:translateY(12px)}}
+.form-h{margin:6px 0 -6px;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.form-h+.field{margin-top:0}
+.bars{display:grid;gap:8px;margin:0 0 22px}
+.bar{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:12px;font-family:var(--cjk);font-size:12.5px;color:var(--muted)}
+.bar i{display:block;height:6px;background:var(--line);position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--gold);transition:width .8s cubic-bezier(.22,.61,.36,1)}
+.bar.minus i b{background:#5d7fa6}
+.bar em{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--text);min-width:7.5em;text-align:right}
+.policy{border:1px solid var(--line);background:var(--bg-2);padding:38px 40px}
+.policy-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.hint{color:var(--dim);font-size:13px;margin:0;max-width:520px}
+.field.inline label{display:block;font-family:var(--cjk);font-size:13px;letter-spacing:.14em;color:#d9d3c8;margin-bottom:8px}
+.num-in{display:flex;align-items:center;border-bottom:1px solid var(--line);transition:border-color .3s}
+.num-in:focus-within{border-color:var(--gold)}
+.num-in span{color:var(--dim);font-size:13px;font-family:var(--cjk);white-space:nowrap}
+.num-in input{width:100%;min-width:0;background:transparent;border:0;color:var(--text);font-family:var(--serif);font-size:22px;padding:6px 8px;outline:none}
+.table-wrap{overflow-x:auto}
+.ptable{width:100%;border-collapse:collapse;min-width:640px}
+.ptable th{font-family:var(--cjk);font-weight:400;font-size:12.5px;letter-spacing:.14em;color:var(--dim);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.ptable td{padding:8px;border-bottom:1px solid var(--line)}
+.ptable select,.ptable input{width:100%;background:transparent;border:0;border-bottom:1px solid transparent;color:var(--text);font-family:var(--cjk);font-size:14px;padding:8px 4px;outline:none;transition:border-color .3s}
+.ptable input[type=number]{font-family:var(--serif);font-size:17px}
+.ptable select:focus,.ptable input:focus{border-color:var(--gold)}
+.ptable select option{background:#111317}
+.ptable td:last-child{width:40px;text-align:center}
+.del{background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer;transition:color .2s}
+.del:hover{color:#e07a5f}
+.ptable tr.new{animation:tool-in .5s ease}
+.btn-line{display:inline-block;margin-top:16px;background:transparent;border:1px solid #f2eee740;color:#d9d3c8;font-family:var(--cjk);font-size:13px;letter-spacing:.14em;padding:9px 16px;cursor:pointer;transition:border-color .3s,color .3s}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.policy-sum{display:grid;grid-template-columns:1fr 1fr 2fr;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.policy-sum>div{padding:20px 22px 0 0}
+.policy-sum>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.policy-sum .label{display:block;font-family:var(--cjk);font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.policy-sum b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--gold);margin-top:4px}
+.policy-sum small{display:block;font-size:12px;color:var(--dim)}
+.cover-list{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13.5px}
+.cover-list li{display:flex;justify-content:space-between;gap:10px;color:#d9d3c8;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.cover-list li span{font-family:var(--serif);font-size:15px;color:var(--text)}
+.cover-list li.miss{color:var(--dim)}
+.cover-list li.miss span{color:#e07a5f;font-family:var(--cjk);font-size:12.5px}
+.policy .note{margin:22px 0 0;font-size:12px;color:var(--dim)}
+.policy .btn-gold{margin-top:22px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);justify-self:start}
+.seg button{background:transparent;border:0;color:var(--muted);font-family:var(--cjk);font-size:14px;letter-spacing:.2em;padding:10px 22px;cursor:pointer;transition:background .3s,color .3s}
+.seg button.on{background:var(--gold);color:#16110a}
+.check-row{display:flex;align-items:center;gap:10px;font-size:14px;color:#d9d3c8;letter-spacing:.1em}
+.check-row input{accent-color:var(--gold);width:18px;height:18px}
+#t-estate,#t-gift{display:grid;gap:22px}
+#t-estate[hidden],#t-gift[hidden]{display:none}
+.breakdown{display:grid;gap:6px;margin:0 0 6px;font-size:13px;color:var(--muted)}
+.breakdown div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.breakdown div b{font-family:var(--serif);font-weight:500;font-size:16px;color:var(--text)}
+.breakdown div.hl b{color:var(--gold)}
+.stage-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.stage-tabs:before{content:"";position:absolute;left:10%;right:10%;top:22px;height:1px;background:var(--line)}
+.stage-tabs button{position:relative;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 6px 22px;font-family:var(--cjk)}
+.stage-tabs button:before{content:"";display:block;width:13px;height:13px;margin:16px auto 16px;border-radius:50%;background:var(--bg);border:1px solid var(--dim);transition:all .4s}
+.stage-tabs button b{display:block;font-weight:400;font-size:15px;letter-spacing:.2em;transition:color .3s}
+.stage-tabs button span{font-family:var(--serif);font-size:14px;color:var(--dim)}
+.stage-tabs button:hover b{color:var(--text)}
+.stage-tabs button[aria-selected="true"] b{color:var(--gold)}
+.stage-tabs button[aria-selected="true"]:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px #e2aa5822,0 0 24px #e2aa5866;transform:scale(1.15)}
+.stage-body{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg-2));padding:44px 48px;margin-top:10px}
+.stage-panel{display:grid;grid-template-columns:.9fr 1.3fr;gap:40px 56px;animation:tool-in .6s cubic-bezier(.22,.61,.36,1)}
+.stage-panel[hidden]{display:none}
+.stage-title .en{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.stage-title h3{margin:6px 0 0;font-weight:400;font-size:26px;line-height:1.5;letter-spacing:.12em}
+.stage-list{margin:0;padding:0;list-style:none;counter-reset:st}
+.stage-list li{counter-increment:st;display:grid;grid-template-columns:42px 1fr;padding:12px 0;border-bottom:1px solid var(--line);color:#d9d3c8;font-size:15px}
+.stage-list li:before{content:"0" counter(st);font-family:var(--serif);color:var(--gold);font-size:16px}
+.stage-links{grid-column:2;display:flex;gap:12px;flex-wrap:wrap;margin-top:-16px}
+.insights{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.insight{grid-column:span 2;display:flex;flex-direction:column;padding:34px 30px 26px;border:1px solid var(--line);background:var(--bg-2);transition:border-color .35s,transform .35s}
+.insight:nth-child(4),.insight:nth-child(5){grid-column:span 3}
+.insight:hover{border-color:#e2aa5866;transform:translateY(-4px)}
+.i-num{font-family:var(--serif);font-size:60px;line-height:1;color:var(--gold)}
+.i-num small{font-size:22px;color:var(--muted);margin-left:4px;font-family:var(--cjk)}
+.insight h3{margin:16px 0 0;font-weight:400;font-size:17px;letter-spacing:.14em}
+.insight p{flex:1;color:var(--muted);font-size:14px;line-height:1.95;margin:12px 0 18px}
+.i-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.src{font-size:11.5px;color:var(--dim);max-width:60%;transition:color .2s}
+.src:hover{color:var(--muted)}
+.i-cta{font-size:13px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+.faq{border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;cursor:pointer;font-size:16px;letter-spacing:.08em;transition:color .3s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{color:var(--gold)}
+.qa summary i{position:relative;width:14px;height:14px;flex:none}
+.qa summary i:before,.qa summary i:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--gold);transition:transform .4s}
+.qa summary i:after{transform:rotate(90deg)}
+.qa[open] summary i:after{transform:rotate(0)}
+.qa .ans{padding:0 4px 26px;color:var(--muted);font-size:15px;line-height:2;animation:tool-in .5s ease}
+@media(max-width:1000px){.cards-4{grid-template-columns:1fr 1fr}.insights{grid-template-columns:1fr 1fr}.insight,.insight:nth-child(4),.insight:nth-child(5){grid-column:span 1}.policy-sum{grid-template-columns:1fr 1fr}.policy-sum .cover{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:1px solid var(--line);margin-top:20px}}
+@media(max-width:700px){.cards-4,.insights{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.tabs button:nth-child(3){border-left:0}.tabs button{border-bottom:1px solid var(--line)}.stage-tabs{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;scrollbar-width:none}.stage-tabs:before{left:46px;right:46px}.stage-tabs button b{font-size:13px;letter-spacing:.06em;white-space:nowrap}.stage-body{padding:30px 22px}.stage-panel{grid-template-columns:1fr}.stage-links{grid-column:1;margin-top:0}.policy{padding:28px 20px}.cover-list{grid-template-columns:1fr}.bar{grid-template-columns:6em 1fr auto}}
+
+/* ===== booking ===== */
+.book{max-width:760px;margin:44px auto 0;text-align:left;border:1px solid var(--line);background:var(--bg-2);padding:40px 44px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px}
+.bf.full{grid-column:1/-1}
+.bf label,.bl{display:block;font-size:13px;letter-spacing:.16em;color:#d9d3c8;margin-bottom:8px}
+.bf em,.agree em{font-style:normal;color:var(--gold)}
+.bf input,.bf select,.bf textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font-family:var(--cjk);font-size:15px;padding:9px 2px;outline:none;transition:border-color .3s;border-radius:0}
+.bf textarea{border:1px solid var(--line);padding:10px 12px;resize:vertical}
+.bf select option{background:#111317}
+.bf input:focus,.bf select:focus,.bf textarea:focus{border-color:var(--gold)}
+.bf input.bad{border-color:#e07a5f}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 16px;border:1px solid var(--line);font-size:13.5px;letter-spacing:.12em;color:var(--muted);transition:all .25s}
+.chips input:checked+span{border-color:var(--gold);color:#16110a;background:var(--gold)}
+.chips input:focus-visible+span{outline:1px solid var(--gold);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:#d9d3c8;line-height:1.7;cursor:pointer}
+.agree input{accent-color:var(--gold);width:17px;height:17px;margin-top:3px;flex:none}
+.agree.bad{color:#e07a5f}
+.privacy{font-size:12px;color:var(--dim);margin:14px 0 0;line-height:1.8}
+.book .btn-gold{margin-top:26px;border:0;cursor:pointer;font-family:var(--cjk);font-size:15px;padding:14px 40px}
+.book .btn-gold[disabled]{opacity:.6;cursor:wait}
+.book-msg{white-space:pre-line;min-height:1.6em;margin:16px 0 0;font-size:14px;color:var(--muted)}
+.book-msg.ok{color:var(--gold)}
+.book .privacy,.book .book-msg{max-width:none;margin-left:0;margin-right:0}
+.book-msg.err{color:#e07a5f}
+.book.done .book-grid,.book.done .agree,.book.done .privacy,.book.done .btn-gold{display:none}
+.book.done .book-msg{font-size:17px;text-align:center;margin:10px 0;line-height:1.9}
+@media(max-width:700px){.book{padding:28px 20px}.book-grid{grid-template-columns:1fr}}
+
+@media(max-width:900px){
+ .cards,.voices{grid-template-columns:1fr}
+ .check,.about{grid-template-columns:1fr}
+ .check form{border-right:0;border-bottom:1px solid var(--line)}
+ .about{gap:40px}.portrait{aspect-ratio:16/10}
+ .steps{grid-template-columns:1fr 1fr;gap:0 20px}
+ .foot{grid-template-columns:1fr}
+ .sec{padding:96px 0}
+}
+@media(max-width:700px){
+ .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:#060708f5;border-bottom:1px solid var(--line);padding:10px 0 20px;display:none}
+ .nav ul.open{display:flex}
+ .nav ul li{padding:12px 0}
+ .menu-btn{display:block}
+ .stats{grid-template-columns:1fr 1fr}
+ .check form,.result{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div>
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="夢想實現計畫 首頁">DREAM<i>&amp;</i>PLAN</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">選單</button>
+  <ul id="menu">
+   <li><a href="#services">服務項目</a></li>
+   <li><a href="#stages">人生階段</a></li>
+   <li><a href="#tools">試算工具</a></li>
+   <li><a href="#insights">時事觀點</a></li>
+   <li><a href="#faq">常見問題</a></li>
+   <li><a class="btn-gold" href="#contact">預約諮詢</a></li>
+  </ul>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-bg"></div>
+ <div class="lights" id="lights" aria-hidden="true"></div>
+ <div class="hero-inner" id="hero-inner">
+  <h1 id="hero-title" aria-label="DREAM &amp; PLAN">DREAM<i>&amp;</i>PLAN</h1>
+  <p class="sub cjk spaced">夢 想 實 現 計 畫</p>
+  <div class="rule"></div>
+  <div class="kicker">LIFE · PLAN · FUTURE</div>
+  <p class="lead cjk">把想過的生活，換算成今天就能開始的一步。<br><span>每一個夢想，都值得一份算得出來的計畫。</span></p>
+  <a class="btn-ghost cjk spaced" href="#tools">開 始 試 算</a>
+ </div>
+ <a class="scroll-hint" href="#services" aria-label="往下看">↓</a>
+</section>
+
+<section class="sec" id="services">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="en">What We Do</span>
+   <h2>服務項目</h2>
+   <p class="cjk">從你想要的生活出發，先看清楚需要多少、缺了什麼，再一起找出最適合你的方法。</p>
+  </div>
+  <div class="cards cards-4">
+   <article class="card reveal"><div class="no">01</div><h3>Retirement</h3><div class="zh">退休規劃</div><p class="cjk">幾歲退休、每月要花多少、還差多少——把模糊的擔心，變成清楚的數字和每月做得到的金額。</p><a class="cjk" href="#tools" data-goto="retire">退休試算</a></article>
+   <article class="card reveal"><div class="no">02</div><h3>Protection</h3><div class="zh">保障規劃</div><p class="cjk">萬一生病、失能或發生意外，家人的生活費、房貸和孩子的教育金，還缺多少保障？</p><a class="cjk" href="#tools" data-goto="gap">保障缺口試算</a></article>
+   <article class="card reveal"><div class="no">03</div><h3>Policy Review</h3><div class="zh">保單整理</div><p class="cjk">一張表看懂手上所有保單：每年繳多少、保了什麼、哪裡重複、哪裡還是空白。</p><a class="cjk" href="#tools" data-goto="policy">保單統整</a></article>
+   <article class="card reveal"><div class="no">04</div><h3>Legacy &amp; Tax</h3><div class="zh">稅務傳承</div><p class="cjk">遺產稅、贈與稅怎麼算？提早規劃，讓辛苦累積的資產，照你的心意留給家人。</p><a class="cjk" href="#tools" data-goto="tax">稅負試算</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <blockquote class="reveal" id="quote">“A dream with a number is a plan.”<span class="zh">有了數字的夢想，就是計畫</span></blockquote>
+</section>
+
+<section class="sec" id="stages">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="en">Life Stages</span>
+   <h2>人生階段導覽</h2>
+   <p class="cjk">你現在在哪一站？點選你的階段，看看這個時候最該準備的事。</p>
+  </div>
+  <div class="stage-tabs reveal" role="tablist" aria-label="人生階段"><button role="tab" id="st-fresh" aria-controls="sp-fresh" aria-selected="true"><b>社會新鮮人</b><span>22–30 歲</span></button><button role="tab" id="st-family" aria-controls="sp-family" aria-selected="false" tabindex="-1"><b>成家立業</b><span>30–40 歲</span></button><button role="tab" id="st-kids" aria-controls="sp-kids" aria-selected="false" tabindex="-1"><b>育兒家庭</b><span>35–50 歲</span></button><button role="tab" id="st-pre" aria-controls="sp-pre" aria-selected="false" tabindex="-1"><b>退休前十年</b><span>50–60 歲</span></button><button role="tab" id="st-retired" aria-controls="sp-retired" aria-selected="false" tabindex="-1"><b>樂齡退休</b><span>60 歲以上</span></button></div>
+  <div class="stage-body reveal"><div class="stage-panel" role="tabpanel" id="sp-fresh" aria-labelledby="st-fresh"><div class="stage-title"><span class="en">Starter</span><h3 class="cjk">第一份薪水，最好的起點</h3></div><ol class="stage-list cjk"><li>先存下 3～6 個月生活費當緊急預備金</li><li>用醫療、意外險補上基本保障，保費不必高</li><li>開始每月定期定額，讓時間幫你複利</li><li>養成記帳習慣，知道錢花去哪裡</li></ol><div class="stage-links"><a href="#tools" class="btn-line cjk" data-goto="retire">看看現在開始存的差別 →</a></div></div><div class="stage-panel" role="tabpanel" id="sp-family" aria-labelledby="st-family" hidden><div class="stage-title"><span class="en">Family</span><h3 class="cjk">從一個人，變成兩個人的責任</h3></div><ol class="stage-list cjk"><li>房貸與家庭開銷，確認壽險保額足以涵蓋</li><li>夫妻雙方的醫療、失能保障都要有</li><li>買房前先算清楚自備款與每月還款</li><li>整理兩人的保單，避免重複或空白</li></ol><div class="stage-links"><a href="#tools" class="btn-line cjk" data-goto="gap">算算家庭保障缺口 →</a><a href="#tools" class="btn-line cjk" data-goto="policy">整理兩人的保單 →</a></div></div><div class="stage-panel" role="tabpanel" id="sp-kids" aria-labelledby="st-kids" hidden><div class="stage-title"><span class="en">Parenting</span><h3 class="cjk">孩子的未來，也要有計畫</h3></div><ol class="stage-list cjk"><li>替孩子準備教育金，提早開始壓力最小</li><li>家庭支柱的保障，是孩子最重要的安全網</li><li>檢查保障是否跟上收入與家庭成長</li><li>別忘了自己的退休也要同時準備</li></ol><div class="stage-links"><a href="#tools" class="btn-line cjk" data-goto="gap">檢視家庭保障 →</a><a href="#tools" class="btn-line cjk" data-goto="retire">同時規劃退休 →</a></div></div><div class="stage-panel" role="tabpanel" id="sp-pre" aria-labelledby="st-pre" hidden><div class="stage-title"><span class="en">Pre-retire</span><h3 class="cjk">最後衝刺，也是最關鍵的十年</h3></div><ol class="stage-list cjk"><li>精算退休後每月需要多少，還差多少</li><li>勞保、勞退之外，準備自己的退休金</li><li>長照與醫療費用，提早用保險轉嫁</li><li>開始思考資產傳承與稅務安排</li></ol><div class="stage-links"><a href="#tools" class="btn-line cjk" data-goto="retire">精算退休缺口 →</a><a href="#tools" class="btn-line cjk" data-goto="tax">試算遺產與贈與稅 →</a></div></div><div class="stage-panel" role="tabpanel" id="sp-retired" aria-labelledby="st-retired" hidden><div class="stage-title"><span class="en">Golden</span><h3 class="cjk">讓錢比你更長壽</h3></div><ol class="stage-list cjk"><li>規劃穩定的現金流，支應每月生活費</li><li>保留醫療與長照預備金</li><li>透過分年贈與、保險等工具安排傳承</li><li>每年檢視一次，隨健康與需求調整</li></ol><div class="stage-links"><a href="#tools" class="btn-line cjk" data-goto="tax">試算傳承稅負 →</a><a href="#tools" class="btn-line cjk" data-goto="gap">檢視長照準備 →</a></div></div></div>
+ </div>
+</section>
+
+<section class="sec" id="tools">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="en">Planning Tools</span>
+   <h2>試算工具</h2>
+   <p class="cjk">拉一拉、填一填，先看見自己的數字。所有計算都在你的瀏覽器完成，不會上傳；只有你在預約表單勾選時，才會一併送出。</p>
+  </div>
+  <div class="tabs reveal" role="tablist" aria-label="試算工具">
+   <button role="tab" id="tab-retire" aria-controls="tool-retire" aria-selected="true"><span>01</span>退休準備</button>
+   <button role="tab" id="tab-gap" aria-controls="tool-gap" aria-selected="false" tabindex="-1"><span>02</span>保障缺口</button>
+   <button role="tab" id="tab-policy" aria-controls="tool-policy" aria-selected="false" tabindex="-1"><span>03</span>保單統整</button>
+   <button role="tab" id="tab-tax" aria-controls="tool-tax" aria-selected="false" tabindex="-1"><span>04</span>稅負試算</button>
+  </div>
+  <div class="tool reveal" role="tabpanel" id="tool-retire" aria-labelledby="tab-retire">
+  <div class="check">
+   <form id="calc" onsubmit="return false">
+    <div class="field"><label for="c-age">目前年齡 <output id="o-age"></output></label><input type="range" id="c-age" min="20" max="64" value="35"></div>
+    <div class="field"><label for="c-retire">想幾歲退休 <output id="o-retire"></output></label><input type="range" id="c-retire" min="40" max="75" value="65"></div>
+    <div class="field"><label for="c-end">規劃到幾歲 <output id="o-end"></output></label><input type="range" id="c-end" min="70" max="100" value="90"></div>
+    <div class="field"><label for="c-month">退休後每月生活費 <output id="o-month"></output></label><input type="range" id="c-month" min="20000" max="150000" step="5000" value="50000"></div>
+    <div class="field"><label for="c-rate">假設年化報酬率 <output id="o-rate"></output></label><input type="range" id="c-rate" min="0" max="8" step="0.5" value="4"></div>
+   </form>
+   <div class="result" aria-live="polite">
+    <span class="label">退休時要準備</span>
+    <div class="big"><small>NT$</small><span id="r-total">—</span></div>
+    <p class="explain cjk" id="r-explain"></p>
+    <div class="pair">
+     <div><span class="label">每月單純存錢</span><b id="r-save">—</b></div>
+     <div><span class="label" id="r-invest-label">以年化 4% 累積</span><b id="r-invest">—</b></div>
+    </div>
+    <p class="note cjk">試算僅供參考，未計通膨、勞保與勞退。報酬率為假設值，不代表未來實際報酬；投資有風險，請依個人狀況規劃。</p>
+    <a class="btn-gold cjk" href="#contact">看完整的人生曲線</a>
+   </div>
+  </div>
+  </div>
+  <div class="tool" role="tabpanel" id="tool-gap" aria-labelledby="tab-gap" hidden><div class="check">
+<form onsubmit="return false"><p class="form-h cjk">家庭責任</p><div class="field"><label for="g-month">家庭每月必要開銷 <output id="o-g-month"></output></label><input type="range" id="g-month" min="10000" max="200000" step="5000" value="40000"></div><div class="field"><label for="g-years">需要照顧幾年 <output id="o-g-years"></output></label><input type="range" id="g-years" min="1" max="40" step="1" value="20"></div><div class="field"><label for="g-debt">房貸與其他負債 <output id="o-g-debt"></output></label><input type="range" id="g-debt" min="0" max="30000000" step="100000" value="5000000"></div><div class="field"><label for="g-edu">子女教育金 <output id="o-g-edu"></output></label><input type="range" id="g-edu" min="0" max="10000000" step="100000" value="2000000"></div><div class="field"><label for="g-life">已有壽險保額 <output id="o-g-life"></output></label><input type="range" id="g-life" min="0" max="30000000" step="100000" value="3000000"></div><div class="field"><label for="g-asset">可動用存款與投資 <output id="o-g-asset"></output></label><input type="range" id="g-asset" min="0" max="30000000" step="100000" value="1000000"></div><p class="form-h cjk">長期照顧</p><div class="field"><label for="g-ltc">每月長照費用 <output id="o-g-ltc"></output></label><input type="range" id="g-ltc" min="10000" max="100000" step="5000" value="40000"></div><div class="field"><label for="g-ltc-years">需要照顧年數 <output id="o-g-ltc-years"></output></label><input type="range" id="g-ltc-years" min="1" max="15" step="0.1" value="7.3"></div><div class="field"><label for="g-ltc-ins">已有長照保險每月給付 <output id="o-g-ltc-ins"></output></label><input type="range" id="g-ltc-ins" min="0" max="100000" step="5000" value="0"></div></form>
+<div class="result" aria-live="polite"><span class="label">家庭保障缺口</span><div class="big"><small>NT$</small><span id="r-gap">—</span></div><p class="explain cjk" id="r-gap-explain"></p><div class="bars" id="r-gap-bars"></div><div class="pair"><div><span class="label">長照缺口</span><b id="r-ltc">—</b></div><div><span class="label">合計還需準備</span><b id="r-gap-total">—</b></div></div><p class="note cjk">家庭保障缺口＝每月開銷 × 12 × 照顧年數 ＋ 負債 ＋ 教育金 － 已有壽險 － 可動用資產。長照年數預設 7.3 年，為衛福部推估之國人一生平均長照需求；每月費用依照顧方式差異很大，請依實際狀況調整。</p><a class="btn-gold cjk" href="#contact">一對一檢視我的保障</a></div>
+</div></div>
+  <div class="tool" role="tabpanel" id="tool-policy" aria-labelledby="tab-policy" hidden><div class="policy"><div class="policy-top"><div class="field inline"><label for="p-income">家庭年收入</label><div class="num-in"><span>NT$</span><input id="p-income" type="number" min="0" step="10000" value="1200000"></div></div><p class="hint cjk">逐筆填入手上的保單，資料只留在你的瀏覽器，不會上傳。以下為範例，可直接修改或刪除。</p></div><div class="table-wrap"><table class="ptable"><thead><tr><th>險種</th><th>保單名稱（選填）</th><th>保額／日額</th><th>年繳保費</th><th></th></tr></thead><tbody id="p-rows"></tbody></table></div><button type="button" class="btn-line cjk" id="p-add">＋ 新增一筆保單</button><div class="policy-sum"><div><span class="label">每年保費合計</span><b id="p-total">—</b></div><div><span class="label">占年收入</span><b id="p-ratio">—</b><small id="p-ratio-note" class="cjk"></small></div><div class="cover"><span class="label">保障類別檢查</span><ul id="p-cover" class="cover-list cjk"></ul></div></div><p class="note cjk">一般常見的參考是保費占年收入約 10% 以內，實際仍依家庭責任與需求而定。險種保障內容、除外責任請以保單條款為準。</p><a class="btn-gold cjk" href="#contact">預約保單健診</a></div></div>
+  <div class="tool" role="tabpanel" id="tool-tax" aria-labelledby="tab-tax" hidden><div class="check">
+<form onsubmit="return false"><div class="seg" role="group" aria-label="稅別"><button type="button" class="on" data-tax="estate" aria-pressed="true">遺產稅</button><button type="button" data-tax="gift" aria-pressed="false">贈與稅</button></div><div id="t-estate"><div class="field inline"><label for="t-assets">遺產總額</label><div class="num-in"><input id="t-assets" type="number" min="0" step="100" value="6000"><span>萬元</span></div></div><label class="check-row cjk"><input type="checkbox" id="t-spouse" checked> 有配偶</label><div class="field inline"><label for="t-kids">子女人數</label><div class="num-in"><input id="t-kids" type="number" min="0" max="10" step="1" value="2"><span>人</span></div></div><div class="field inline"><label for="t-parents">在世父母人數</label><div class="num-in"><input id="t-parents" type="number" min="0" max="2" step="1" value="0"><span>人</span></div></div></div><div id="t-gift" hidden><div class="field inline"><label for="t-gift-amt">打算贈與的總金額</label><div class="num-in"><input id="t-gift-amt" type="number" min="0" step="10" value="1000"><span>萬元</span></div></div><div class="field inline"><label for="t-gift-years">分幾年贈與</label><div class="num-in"><input id="t-gift-years" type="number" min="1" max="30" step="1" value="1"><span>年</span></div></div><p class="hint cjk">以一位贈與人計算；每位贈與人每年有 244 萬元免稅額。</p></div></form>
+<div class="result" aria-live="polite"><span class="label" id="t-label">預估遺產稅</span><div class="big"><small>NT$</small><span id="t-tax">—</span></div><p class="explain cjk" id="t-explain"></p><div class="breakdown cjk" id="t-break"></div><p class="note cjk">依財政部公告之 115 年（2026）標準：遺產稅免稅額 1,333 萬元、配偶扣除額 553 萬元、直系血親卑親屬每人 56 萬元、父母每人 138 萬元、喪葬費 138 萬元；贈與稅每年免稅額 244 萬元。稅率 10%／15%／20% 累進。本試算為簡化估算，未計未成年及身心障礙加扣、債務、保險給付等項目，實際稅額請以稅捐機關核定為準。</p><a class="btn-gold cjk" href="#contact">預約傳承規劃</a></div>
+</div></div>
+ </div>
+</section>
+
+<section class="sec" id="insights">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="en">Insights</span>
+   <h2>時事觀點</h2>
+   <p class="cjk">新聞裡的數字，其實都和你的未來有關。</p>
+  </div>
+  <div class="insights"><article class="insight reveal"><div class="i-num"><span class="count" data-count="2031" data-fmt="year">2031</span><small></small></div><h3 class="cjk">勞保基金預估用罄年度</h3><p class="cjk">勞動部最新精算報告預估，若不改革，勞保基金將在 2031 年用罄，潛藏負債逾 13 兆元。退休金，不能只靠勞保。</p><div class="i-foot"><a class="src cjk" href="https://news.pts.org.tw/article/734790" target="_blank" rel="noopener">資料來源：勞動部勞保精算報告（公視新聞網整理） ↗</a><a class="i-cta cjk" href="#tools" data-goto="retire">算算我的退休缺口 →</a></div></article><article class="insight reveal"><div class="i-num"><span class="count" data-count="39.89" data-fmt="pct">39.89</span><small>%</small></div><h3 class="cjk">醫療支出由民眾自付的比重</h3><p class="cjk">2024 年全國醫療保健支出約 1.89 兆元，平均每人 80,719 元；其中約 4 成由個人自己負擔，比重與墨西哥、智利同屬 OECD 偏高區間。</p><div class="i-foot"><a class="src cjk" href="https://www.rmim.com.tw/news-detail-44713" target="_blank" rel="noopener">資料來源：衛福部國民醫療保健支出統計（2024 年，媒體整理） ↗</a><a class="i-cta cjk" href="#tools" data-goto="gap">檢視我的醫療保障 →</a></div></article><article class="insight reveal"><div class="i-num"><span class="count" data-count="7.3" data-fmt="dec">7.3</span><small> 年</small></div><h3 class="cjk">國人一生平均長照需求</h3><p class="cjk">衛福部推估，國人一生中平均需要長期照顧約 7.3 年，男性 6.4 年、女性 8.2 年。照顧方式不同，每月花費從數萬元起跳。</p><div class="i-foot"><a class="src cjk" href="https://www.thenewslens.com/article/116872" target="_blank" rel="noopener">資料來源：衛生福利部推估 ↗</a><a class="i-cta cjk" href="#tools" data-goto="gap">試算長照缺口 →</a></div></article><article class="insight reveal"><div class="i-num"><span class="count" data-count="81.27" data-fmt="dec2">81.27</span><small> 歲</small></div><h3 class="cjk">國人平均壽命</h3><p class="cjk">內政部 114 年簡易生命表：國人平均壽命 81.27 歲，較上年增加 0.50 歲。活得更久是好事，但退休金也要撐得更久。</p><div class="i-foot"><a class="src cjk" href="https://www.moi.gov.tw/News_Content.aspx?n=4&s=340439" target="_blank" rel="noopener">資料來源：內政部統計處 ↗</a><a class="i-cta cjk" href="#tools" data-goto="retire">退休金夠用到幾歲？ →</a></div></article><article class="insight reveal"><div class="i-num"><span class="count" data-count="1333" data-fmt="int">1,333</span><small> 萬</small></div><h3 class="cjk">115 年遺產稅免稅額</h3><p class="cjk">財政部公告 115 年遺產稅免稅額維持 1,333 萬元、贈與稅每年 244 萬元。善用每年免稅額，是傳承規劃的第一步。</p><div class="i-foot"><a class="src cjk" href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031225/ch04/type3/gov30/num11/Eg.pdf" target="_blank" rel="noopener">資料來源：財政部公告（114.11.27） ↗</a><a class="i-cta cjk" href="#tools" data-goto="tax">試算遺產與贈與稅 →</a></div></article></div>
+ </div>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap about">
+  <div class="portrait reveal placeholder">顧問照片<br>（待提供）</div>
+  <div class="reveal">
+   <span class="en">About</span>
+   <h2 class="placeholder">我是〇〇〇</h2>
+   <p class="tag">一名財務顧問，但我做的事，不只是賣商品。</p>
+   <p class="cjk placeholder">（自我介紹待提供）我相信每個人都有想過的生活，差別只在於有沒有把它算清楚。我會先聽你的夢想，再把它拆成食衣住行育樂的每一筆數字，最後陪你找出一條走得下去的路。</p>
+   <div class="stats placeholder">
+    <div><b>Since 20○○</b><span>Experience</span></div>
+    <div><b>○○○+</b><span>Families</span></div>
+    <div><b>1 : 1</b><span>Planning</span></div>
+    <div><b>Yearly</b><span>Review</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="en">How It Works</span>
+   <h2>規劃流程</h2>
+  </div>
+  <div class="steps">
+   <div class="step reveal"><div class="n">01</div><h3>聊夢想</h3><div class="en">Listen</div><p class="cjk">先不談商品，聊你想過什麼樣的生活、什麼時候想實現。</p></div>
+   <div class="step reveal"><div class="n">02</div><h3>算缺口</h3><div class="en">Measure</div><p class="cjk">把夢想換算成數字，畫出人生曲線，看清楚還差多少。</p></div>
+   <div class="step reveal"><div class="n">03</div><h3>擬方案</h3><div class="en">Design</div><p class="cjk">依你的收入與習慣，設計每月做得到的準備方式。</p></div>
+   <div class="step reveal"><div class="n">04</div><h3>定期檢視</h3><div class="en">Review</div><p class="cjk">人生會變，計畫也要跟著調整，每年陪你重新檢視一次。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="en">Voices</span>
+   <h2>客戶回饋</h2>
+   <p class="cjk">（以下為版面示意，請換成真實客戶同意刊登的回饋）</p>
+  </div>
+  <div class="voices">
+   <div class="voice reveal placeholder"><q>客戶回饋內容待提供。</q><div class="who"><i></i>客戶暱稱・職業</div></div>
+   <div class="voice reveal placeholder"><q>客戶回饋內容待提供。</q><div class="who"><i></i>客戶暱稱・職業</div></div>
+   <div class="voice reveal placeholder"><q>客戶回饋內容待提供。</q><div class="who"><i></i>客戶暱稱・職業</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="wrap narrow">
+  <div class="sec-head reveal">
+   <span class="en">FAQ</span>
+   <h2>常見問題</h2>
+  </div>
+  <div class="faq"><details class="qa reveal placeholder"><summary class="cjk">第一次諮詢要收費嗎？<i aria-hidden="true"></i></summary><div class="ans cjk">（請依實際情況填寫，例如：第一次諮詢不收費。）</div></details><details class="qa reveal placeholder"><summary class="cjk">諮詢後會不會一直被推銷？<i aria-hidden="true"></i></summary><div class="ans cjk">（請依實際做法填寫，例如：先聽你的需求、把數字算清楚，要不要進一步規劃完全由你決定。）</div></details><details class="qa reveal"><summary class="cjk">網站上的試算資料會被保存嗎？<i aria-hidden="true"></i></summary><div class="ans cjk">不會。所有試算都在你的瀏覽器裡完成，不會上傳或保存；關閉頁面後就會清除。只有在你填寫預約表單、並勾選「一併附上試算結果」時，才會把結果連同預約資料送給我。</div></details><details class="qa reveal"><summary class="cjk">諮詢前需要準備什麼？<i aria-hidden="true"></i></summary><div class="ans cjk">大致的收入與每月開銷、目前手上的保單（保單號碼或保單封面即可）、想完成的夢想與時間。不確定也沒關係，我們可以一起整理。</div></details><details class="qa reveal"><summary class="cjk">多久需要檢視一次規劃？<i aria-hidden="true"></i></summary><div class="ans cjk">建議每年檢視一次；遇到結婚、生子、換工作、買房、退休等人生大事時，也應該重新檢視。</div></details><details class="qa reveal"><summary class="cjk">試算結果可以直接當作投保或投資的依據嗎？<i aria-hidden="true"></i></summary><div class="ans cjk">試算是幫你看見方向的參考，實際規劃需要依你的完整財務狀況、健康與需求評估，並以商品說明書與保單條款為準。</div></details><details class="qa reveal placeholder"><summary class="cjk">可以線上諮詢嗎？<i aria-hidden="true"></i></summary><div class="ans cjk">（請依實際服務方式填寫，例如：可以透過 LINE 視訊或約在你方便的地點。）</div></details></div>
+ </div>
+</section>
+
+<section class="cta" id="contact">
+ <div class="wrap reveal">
+  <span class="en">Ready?</span>
+  <h2>準備好了嗎</h2>
+  <p class="cjk">留下聯絡方式，我會在一個工作天內與你聯繫，一起把你的夢想畫成一條看得見的曲線。</p>
+  <form class="book cjk" id="book" novalidate>
+   <div class="book-grid">
+    <div class="bf"><label for="b-name">怎麼稱呼你 <em>*</em></label><input id="b-name" name="name" maxlength="40" autocomplete="name" required placeholder="例如：王先生"></div>
+    <div class="bf"><label for="b-contact">LINE ID 或電話 <em>*</em></label><input id="b-contact" name="contact" maxlength="60" autocomplete="tel" required placeholder="方便聯絡你的方式"></div>
+    <div class="bf full"><span class="bl">想聊的主題（可複選）</span><div class="chips">
+     <label><input type="checkbox" name="topics" value="退休規劃"><span>退休規劃</span></label>
+     <label><input type="checkbox" name="topics" value="保障規劃"><span>保障規劃</span></label>
+     <label><input type="checkbox" name="topics" value="保單整理"><span>保單整理</span></label>
+     <label><input type="checkbox" name="topics" value="稅務傳承"><span>稅務傳承</span></label>
+     <label><input type="checkbox" name="topics" value="子女教育"><span>子女教育</span></label>
+     <label><input type="checkbox" name="topics" value="其他"><span>其他</span></label>
+    </div></div>
+    <div class="bf"><label for="b-time">方便聯絡的時段</label><select id="b-time" name="time"><option>都可以</option><option>平日白天</option><option>平日晚上</option><option>週末</option></select></div>
+    <div class="bf"><label for="b-age">年齡區間</label><select id="b-age" name="age"><option value="">不透露</option><option>30 歲以下</option><option>30–39 歲</option><option>40–49 歲</option><option>50–59 歲</option><option>60 歲以上</option></select></div>
+    <div class="bf full"><label for="b-msg">想先讓我知道的事</label><textarea id="b-msg" name="message" maxlength="1000" rows="3" placeholder="例如：想在 55 歲退休、手上有幾張保單想整理…"></textarea></div>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   </div>
+   <label class="agree"><input type="checkbox" id="b-attach"> 一併附上我剛剛在「試算工具」的結果，讓諮詢更有效率</label>
+   <label class="agree"><input type="checkbox" id="b-consent" required> 我同意提供以上資料，僅用於聯繫與諮詢服務 <em>*</em></label>
+   <p class="privacy">個人資料僅用於本次諮詢聯繫，不會提供給第三方；你可以隨時要求查詢、更正或刪除。<span class="placeholder">（正式上線前請依所屬公司的個資告知範本補齊）</span></p>
+   <button type="submit" class="btn-gold spaced" id="b-submit">送 出 預 約</button>
+   <p class="book-msg" id="b-msg-out" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+ <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div><a class="logo" href="#top">DREAM<i>&amp;</i>PLAN</a><p class="cjk" style="margin:12px 0 0">夢想實現計畫——把想過的生活，換算成今天就能開始的一步。</p></div>
+   <div><h4>服務項目</h4><ul class="cjk"><li><a href="#tools" data-goto="retire">退休規劃</a></li><li><a href="#tools" data-goto="gap">保障規劃</a></li><li><a href="#tools" data-goto="policy">保單整理</a></li><li><a href="#tools" data-goto="tax">稅務傳承</a></li></ul></div>
+   <div><h4>聯絡方式</h4><ul class="cjk"><li class="placeholder">LINE：待提供</li><li class="placeholder">Email：待提供</li><li class="placeholder">服務地區：待提供</li></ul></div>
+  </div>
+  <div class="legal cjk">本網站試算結果僅供參考，不構成任何投資建議或收益保證。投資有風險，過去績效不代表未來表現，實際規劃請以一對一諮詢及相關商品說明文件為準。<br>© <span id="year"></span> DREAM &amp; PLAN</div>
+ </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var nf=function(v){return Math.round(v).toLocaleString('zh-TW')};
+ // nav
+ var nav=$('nav');function onScroll(){nav.classList.toggle('solid',window.scrollY>40)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var mb=$('menu-btn'),menu=$('menu');mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+ // floating lights
+ var L=$('lights'),cols=['#e2aa58','#f2d29a','#7d9cc4','#e2aa58'];for(var i=0;i<14;i++){var s=document.createElement('span'),z=8+Math.random()*34;s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(Math.random()*100)+'%;top:'+(40+Math.random()*55)+'%;background:'+cols[i%4]+';animation-delay:'+(-Math.random()*14)+'s;animation-duration:'+(10+Math.random()*10)+'s;opacity:'+(.15+Math.random()*.4);L.appendChild(s)}
+ // marquee
+ var t='退休規劃 <em>✕</em> 保障規劃 <em>✕</em> 保單整理 <em>✕</em> 稅務傳承 <em>✕</em> LIFE · PLAN · FUTURE <em>✕</em> 一對一規劃 <em>✕</em> ';$('marquee').innerHTML=t+t+t+t;
+ $('year').textContent=new Date().getFullYear();
+ // calculator
+ var ids=['age','retire','end','month','rate'],calcSeen=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function tween(el,to,prefix){var from=calcSeen?(+el.dataset.v||0):0;el.dataset.v=to;if(!calcSeen&&!el.dataset.init){el.dataset.init=1;el.textContent=prefix+'0';return}if(reduce){el.textContent=prefix+nf(to);return}cancelAnimationFrame(el._raf);var t0=performance.now(),dur=calcSeen&&el.dataset.done?450:1400;el.dataset.done=1;(function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=prefix+nf(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step)})(t0)}
+ var pt;function pulse(){if(!calcSeen)return;var b=document.querySelector('.result .big');b.classList.add('bump');clearTimeout(pt);pt=setTimeout(function(){b.classList.remove('bump')},350)}
+ function calc(){
+  var age=+$('c-age').value,retire=+$('c-retire').value,end=+$('c-end').value,month=+$('c-month').value,rate=+$('c-rate').value;
+  if(retire<=age){retire=age+1;$('c-retire').value=retire}
+  if(end<=retire){end=retire+1;$('c-end').value=end}
+  $('o-age').textContent=age+' 歲';$('o-retire').textContent=retire+' 歲';$('o-end').textContent=end+' 歲';$('o-month').textContent='NT$ '+nf(month);$('o-rate').textContent=rate+'%';
+  var years=end-retire,work=retire-age,total=month*12*years,n=work*12,r=rate/100/12;
+  var save=total/n,invest=r>0?total*r/(Math.pow(1+r,n)-1):save;
+  tween($('r-total'),total,'');pulse();
+  $('r-explain').textContent='退休後 '+years+' 年 × 每月 NT$ '+nf(month)+'，距離退休還有 '+work+' 年。';
+  tween($('r-save'),save,'NT$ ');
+  $('r-invest-label').textContent='以年化 '+rate+'% 累積';
+  tween($('r-invest'),invest,'NT$ ');
+ }
+ ids.forEach(function(k){$('c-'+k).addEventListener('input',calc)});calc();
+
+ // hero title: split letters
+ (function(){var h=$('hero-title'),i=0,out=[];Array.prototype.slice.call(h.childNodes).forEach(function(n){if(n.nodeType===3){n.textContent.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i++);s.textContent=c;out.push(s)})}else{n.classList.add('ch');n.setAttribute('aria-hidden','true');n.style.setProperty('--i',i++);out.push(n)}});h.textContent='';out.forEach(function(s){h.appendChild(s)})})();
+ // quote: split words
+ (function(){var q=$('quote'),t=q.firstChild,words=t.textContent.trim().split(/\s+/),f=document.createDocumentFragment();words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.style.setProperty('--i',i);s.textContent=w;f.appendChild(s);f.appendChild(document.createTextNode(' '))});q.replaceChild(f,t)})();
+ // stagger children
+ ['.cards','.steps','.voices','.insights','.faq'].forEach(function(sel){var c=document.querySelector(sel);if(c)Array.prototype.forEach.call(c.children,function(el,i){el.style.setProperty('--d',i)})});
+ // scroll: progress + hero parallax
+ var prog=$('progress'),hi=$('hero-inner'),ticking=false;
+ function onFrame(){var y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?y/max:0)+')';if(!reduce&&y<innerHeight){hi.style.transform='translate3d(0,'+(y*.35)+'px,0)';hi.style.opacity=Math.max(0,1-y/(innerHeight*.7))}ticking=false}
+ window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onFrame)}},{passive:true});onFrame();
+ // pointer: lights parallax, cursor glow, card highlight
+ var glow=$('glow');
+ if(matchMedia('(hover: hover) and (pointer: fine)').matches&&!reduce){
+  window.addEventListener('pointermove',function(e){document.body.classList.add('has-pointer');glow.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';var dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;L.style.transform='translate3d('+(dx*-40)+'px,'+(dy*-28)+'px,0)'},{passive:true});
+  document.addEventListener('pointerleave',function(){document.body.classList.remove('has-pointer')});
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+ }
+
+ // ===== tabs (tools) =====
+ function tabsInit(listSel,onShow){var list=document.querySelector(listSel),btns=Array.prototype.slice.call(list.querySelectorAll('[role=tab]'));function show(b,focus){btns.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)b.focus();if(onShow)onShow(b)}btns.forEach(function(b,i){b.addEventListener('click',function(){show(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();show(btns[(i+k+btns.length)%btns.length],true)}})});return function(id){var b=document.getElementById(id);if(b)show(b)}}
+ var showTool=tabsInit('#tools .tabs',function(b){if(b.id==='tab-gap')gapCalc();if(b.id==='tab-policy')policyCalc();if(b.id==='tab-tax')taxCalc()});
+ tabsInit('#stages .stage-tabs');
+ document.addEventListener('click',function(e){var a=e.target.closest('[data-goto]');if(!a)return;showTool('tab-'+a.dataset.goto)});
+ // ===== range outputs helper =====
+ function rv(id){return +$(id).value}
+ function out(id,text){var o=$('o-'+id);if(o)o.textContent=text}
+ // ===== 保障缺口 =====
+ var gapIds=['g-month','g-years','g-debt','g-edu','g-life','g-asset','g-ltc','g-ltc-years','g-ltc-ins'];
+ function bars(el,rows){var max=Math.max.apply(null,rows.map(function(r){return r[1]}))||1;el.innerHTML=rows.map(function(r){return '<div class="bar'+(r[2]?' minus':'')+'"><span>'+r[0]+'</span><i><b style="width:'+(r[1]/max*100)+'%"></b></i><em>'+(r[2]?'－':'')+'NT$ '+nf(r[1])+'</em></div>'}).join('')}
+ function gapCalc(){
+  var m=rv('g-month'),y=rv('g-years'),debt=rv('g-debt'),edu=rv('g-edu'),life=rv('g-life'),asset=rv('g-asset'),ltc=rv('g-ltc'),ly=rv('g-ltc-years'),ins=rv('g-ltc-ins');
+  out('g-month','NT$ '+nf(m));out('g-years',y+' 年');out('g-debt','NT$ '+nf(debt));out('g-edu','NT$ '+nf(edu));out('g-life','NT$ '+nf(life));out('g-asset','NT$ '+nf(asset));out('g-ltc','NT$ '+nf(ltc));out('g-ltc-years',ly.toFixed(1)+' 年');out('g-ltc-ins','NT$ '+nf(ins));
+  var living=m*12*y,need=living+debt+edu,gap=Math.max(0,need-life-asset),lgap=Math.max(0,(ltc-ins)*12*ly);
+  $('r-gap').textContent=nf(gap);
+  $('r-gap-explain').textContent=gap>0?'萬一家庭支柱發生狀況，家人未來 '+y+' 年的生活、負債與教育金，扣除現有保障後還缺這麼多。':'目前的壽險與資產已足以涵蓋家庭責任，記得定期檢視。';
+  bars($('r-gap-bars'),[['生活費 '+y+' 年',living],['負債',debt],['教育金',edu],['已有壽險',life,1],['可動用資產',asset,1]]);
+  $('r-ltc').textContent='NT$ '+nf(lgap);$('r-gap-total').textContent='NT$ '+nf(gap+lgap);
+ }
+ gapIds.forEach(function(k){$(k).addEventListener('input',gapCalc)});gapCalc();
+ // ===== 保單統整 =====
+ var KINDS=['壽險','醫療險','重大傷病／癌症險','意外險','失能／長照險','儲蓄／年金險'];
+ var sample=[['壽險','定期壽險',3000000,12000],['醫療險','實支實付',200000,8500],['意外險','意外傷害',1000000,2400]];
+ function addRow(d,anim){var tr=document.createElement('tr');if(anim)tr.className='new';d=d||['醫療險','',0,0];tr.innerHTML='<td><select aria-label="險種">'+KINDS.map(function(k){return '<option'+(k===d[0]?' selected':'')+'>'+k+'</option>'}).join('')+'</select></td><td><input type="text" aria-label="保單名稱" placeholder="例如：○○人壽終身醫療" value="'+String(d[1]).replace(/"/g,'&quot;')+'"></td><td><input type="number" min="0" step="10000" aria-label="保額" value="'+d[2]+'"></td><td><input type="number" min="0" step="100" aria-label="年繳保費" value="'+d[3]+'"></td><td><button type="button" class="del" aria-label="刪除這筆">×</button></td>';$('p-rows').appendChild(tr);return tr}
+ sample.forEach(function(d){addRow(d)});
+ $('p-add').addEventListener('click',function(){var tr=addRow(null,true);tr.querySelector('select').focus();policyCalc()});
+ $('p-rows').addEventListener('click',function(e){var b=e.target.closest('.del');if(b){b.closest('tr').remove();policyCalc()}});
+ $('p-rows').addEventListener('input',policyCalc);$('p-rows').addEventListener('change',policyCalc);$('p-income').addEventListener('input',policyCalc);
+ function policyCalc(){var rows=Array.prototype.slice.call($('p-rows').rows),total=0,by={};KINDS.forEach(function(k){by[k]=0});rows.forEach(function(r){var k=r.querySelector('select').value,inp=r.querySelectorAll('input[type=number]');by[k]+=+inp[0].value||0;total+=+inp[1].value||0});
+  var inc=+$('p-income').value||0,ratio=inc>0?total/inc*100:0;$('p-total').textContent='NT$ '+nf(total);$('p-ratio').textContent=inc>0?ratio.toFixed(1)+'%':'—';$('p-ratio-note').textContent=inc>0?(ratio>10?'偏高，可檢視是否有重複或不必要的保障':'在一般參考範圍內'):'';
+  $('p-cover').innerHTML=KINDS.map(function(k){var cnt=rows.filter(function(r){return r.querySelector('select').value===k}).length;return cnt?'<li>'+k+'<span>NT$ '+nf(by[k])+'</span></li>':'<li class="miss">'+k+'<span>尚未規劃</span></li>'}).join('')}
+ policyCalc();
+ // ===== 稅負試算 =====
+ var taxMode='estate';
+ document.querySelectorAll('.seg [data-tax]').forEach(function(b){b.addEventListener('click',function(){taxMode=b.dataset.tax;document.querySelectorAll('.seg [data-tax]').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('t-estate').hidden=taxMode!=='estate';$('t-gift').hidden=taxMode!=='gift';taxCalc()})});
+ ['t-assets','t-spouse','t-kids','t-parents','t-gift-amt','t-gift-years'].forEach(function(id){$(id).addEventListener('input',taxCalc);$(id).addEventListener('change',taxCalc)});
+ function estateTax(net){var W=10000;if(net<=0)return 0;if(net<=5621*W)return net*.1;if(net<=11242*W)return 562.1*W+(net-5621*W)*.15;return 1405.25*W+(net-11242*W)*.2}
+ function giftTax(net){var W=10000;if(net<=0)return 0;if(net<=2811*W)return net*.1;if(net<=5621*W)return 281.1*W+(net-2811*W)*.15;return 702.6*W+(net-5621*W)*.2}
+ function row(k,v,hl){return '<div'+(hl?' class="hl"':'')+'><span>'+k+'</span><b>'+v+'</b></div>'}
+ function taxCalc(){var W=10000;
+  if(taxMode==='estate'){var A=Math.max(0,+$('t-assets').value||0)*W,sp=$('t-spouse').checked,kids=Math.max(0,Math.floor(+$('t-kids').value||0)),par=Math.min(2,Math.max(0,Math.floor(+$('t-parents').value||0)));
+   var ex=1333*W,ded=(sp?553*W:0)+kids*56*W+par*138*W+138*W,net=Math.max(0,A-ex-ded),tax=estateTax(net);
+   $('t-label').textContent='預估遺產稅';$('t-tax').textContent=nf(tax);
+   $('t-explain').textContent=tax>0?'遺產淨額 NT$ '+nf(net)+'，依累進稅率計算。':'扣除免稅額與扣除額後沒有應稅遺產，不需繳遺產稅。';
+   $('t-break').innerHTML=row('遺產總額','NT$ '+nf(A))+row('免稅額','－ NT$ '+nf(ex))+row('扣除額（'+[sp?'配偶':'',kids?'子女 '+kids+' 人':'',par?'父母 '+par+' 人':'','喪葬費'].filter(Boolean).join('、')+'）','－ NT$ '+nf(ded))+row('遺產淨額','NT$ '+nf(net))+row('實質稅率',A>0?(tax/A*100).toFixed(1)+'%':'—',1)}
+  else{var G=Math.max(0,+$('t-gift-amt').value||0)*W,n=Math.max(1,Math.floor(+$('t-gift-years').value||1)),per=G/n,taxN=giftTax(per-244*W)*n,tax1=giftTax(G-244*W);
+   $('t-label').textContent='預估贈與稅（分 '+n+' 年）';$('t-tax').textContent=nf(taxN);
+   $('t-explain').textContent=n>1?'每年贈與 NT$ '+nf(per)+'，每年扣除 244 萬元免稅額後計稅。':'一次贈與，扣除當年 244 萬元免稅額後計稅。';
+   $('t-break').innerHTML=row('贈與總額','NT$ '+nf(G))+row('一次贈與的稅','NT$ '+nf(tax1))+row('分 '+n+' 年贈與的稅','NT$ '+nf(taxN))+row('可節省',n>1?'NT$ '+nf(tax1-taxN):'試試分年贈與',1)}
+ }
+ taxCalc();
+ // ===== insights count-up =====
+ function fmtCount(v,f){return f==='pct'?v.toFixed(2):f==='dec'?v.toFixed(1):f==='dec2'?v.toFixed(2):f==='int'?nf(v):String(Math.round(v))}
+ var cio='IntersectionObserver' in window&&!reduce?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,to=+el.dataset.count,f=el.dataset.fmt,from=f==='year'?to-30:0,t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/1600),q=1-Math.pow(1-k,3);el.textContent=fmtCount(from+(to-from)*q,f);if(k<1)requestAnimationFrame(st)})(t0)})},{threshold:.6}):null;
+ document.querySelectorAll('.count').forEach(function(el){if(cio){el.textContent=fmtCount(el.dataset.fmt==='year'?+el.dataset.count-30:0,el.dataset.fmt);cio.observe(el)}});
+
+ // ===== booking form =====
+ var BOOKING_URL=''; // 部署 Google Apps Script 後填入網址
+ function toolSummary(){var q=function(id){var el=$(id);return el?el.textContent.trim():''};var lines=[];
+  lines.push('【退休】目前 '+$('c-age').value+' 歲、'+$('c-retire').value+' 歲退休、規劃到 '+$('c-end').value+' 歲，月生活費 '+nf(+$('c-month').value)+'；要準備 NT$ '+q('r-total')+'，每月存 '+q('r-save'));
+  lines.push('【保障】家庭保障缺口 NT$ '+q('r-gap')+'，長照缺口 '+q('r-ltc'));
+  var pols=Array.prototype.slice.call($('p-rows').rows).map(function(r){var i=r.querySelectorAll('input');return r.querySelector('select').value+(i[0].value?'（'+i[0].value+'）':'')+' 保額 '+nf(+i[1].value||0)+'／年繳 '+nf(+i[2].value||0)});
+  lines.push('【保單】'+(pols.length?pols.join('；'):'未填')+'；年繳合計 '+q('p-total'));
+  lines.push('【稅負】'+q('t-label')+' NT$ '+q('t-tax'));
+  return lines.join('\n')}
+ var book=$('book');
+ book.addEventListener('submit',function(e){e.preventDefault();var msg=$('b-msg-out');msg.className='book-msg';
+  var name=$('b-name'),contact=$('b-contact'),consent=$('b-consent'),ok=true;
+  [name,contact].forEach(function(f){var bad=!f.value.trim();f.classList.toggle('bad',bad);if(bad)ok=false});
+  consent.closest('.agree').classList.toggle('bad',!consent.checked);if(!consent.checked)ok=false;
+  if(!ok){msg.className='book-msg err';msg.textContent='請填寫稱呼、聯絡方式，並勾選同意。';return}
+  if(book.website.value){book.classList.add('done');msg.textContent='已收到你的預約，謝謝！';return}
+  if(!BOOKING_URL){msg.className='book-msg err';msg.textContent='預約系統準備中，請稍後再試。';return}
+  var data={name:name.value.trim(),contact:contact.value.trim(),topics:Array.prototype.slice.call(book.querySelectorAll('[name=topics]:checked')).map(function(c){return c.value}).join('、'),time:$('b-time').value,age:$('b-age').value,message:$('b-msg').value.trim(),results:$('b-attach').checked?toolSummary():'',page:location.href.split('#')[0]};
+  var btn=$('b-submit');btn.disabled=true;msg.textContent='送出中…';
+  fetch(BOOKING_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(){book.classList.add('done');msg.className='book-msg ok';msg.textContent='已收到你的預約，謝謝 '+data.name+'！\n我會在一個工作天內與你聯繫。'}).catch(function(){btn.disabled=false;msg.className='book-msg err';msg.textContent='送出失敗，請檢查網路後再試一次。'})});
+ ['b-name','b-contact'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad')})});
+ $('b-consent').addEventListener('change',function(){this.closest('.agree').classList.remove('bad')});
+ // reveal
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('check')&&!calcSeen){calcSeen=true;calc()}}})},{threshold:.15});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});calcSeen=true;calc()}
+})();
+</script>
+</body>
+</html>
