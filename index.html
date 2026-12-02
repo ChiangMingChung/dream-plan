@@ -284,6 +284,7 @@ body.has-pointer .glow{opacity:1}
 .breakdown div b{font-family:var(--serif);font-weight:500;font-size:16px;color:var(--text);white-space:nowrap}
 .breakdown div{gap:12px}
 .breakdown div.hl b{color:var(--gold)}
+.breakdown .sub-note{margin:2px 0 0;font-size:12px;line-height:1.7;color:var(--dim)}
 .breakdown div.sub{display:block;border:0;margin-top:14px;padding:0;font-family:var(--cjk);font-size:12px;letter-spacing:.24em;color:var(--gold)}
 .stage-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
 .stage-tabs:before{content:"";position:absolute;left:10%;right:10%;top:22px;height:1px;background:var(--line)}
@@ -400,6 +401,13 @@ body.has-pointer .glow{opacity:1}
 .agree input{accent-color:var(--gold);width:17px;height:17px;margin-top:3px;flex:none}
 .agree.bad{color:#e07a5f}
 .privacy{font-size:12px;color:var(--dim);margin:14px 0 0;line-height:1.8}
+.notice{text-align:left;border:1px solid var(--line);padding:10px 14px}
+.notice summary{cursor:pointer;color:#d9d3c8;font-size:12.5px;letter-spacing:.08em}
+.notice summary:hover{color:var(--gold)}
+.notice ol{margin:10px 0 2px;padding-left:1.4em}
+.notice li{margin:4px 0}
+.notice b{color:#d9d3c8;font-weight:500}
+.bf-hint{display:block;margin-top:6px;font-size:12px;color:var(--dim);line-height:1.6}
 .book .btn-gold{margin-top:26px;border:0;cursor:pointer;font-family:var(--cjk);font-size:15px;padding:14px 40px}
 .book .btn-gold[disabled]{opacity:.6;cursor:wait}
 .book-msg{white-space:pre-line;min-height:1.6em;margin:16px 0 0;font-size:14px;color:var(--muted)}
@@ -639,12 +647,21 @@ body.has-pointer .glow{opacity:1}
     </div></div>
     <div class="bf"><label for="b-time">方便聯絡的時段</label><select id="b-time" name="time"><option>都可以</option><option>平日白天</option><option>平日晚上</option><option>週末</option></select></div>
     <div class="bf"><label for="b-age">年齡區間</label><select id="b-age" name="age"><option value="">不透露</option><option>30 歲以下</option><option>30–39 歲</option><option>40–49 歲</option><option>50–59 歲</option><option>60 歲以上</option></select></div>
-    <div class="bf full"><label for="b-msg">想先讓我知道的事</label><textarea id="b-msg" name="message" maxlength="1000" rows="3" placeholder="例如：想在 55 歲退休、手上有幾張保單想整理…"></textarea></div>
+    <div class="bf full"><label for="b-msg">想先讓我知道的事</label><textarea id="b-msg" name="message" maxlength="1000" rows="3" placeholder="例如：想在 55 歲退休、手上有幾張保單想整理…"></textarea><small class="bf-hint">請勿在此填寫病歷、健康檢查結果或身分證字號等資料，諮詢時再當面討論即可。</small></div>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
    </div>
    <label class="agree"><input type="checkbox" id="b-attach"> 一併附上我剛剛在「試算工具」的結果，讓諮詢更有效率</label>
-   <label class="agree"><input type="checkbox" id="b-consent" required> 我同意提供以上資料，僅用於聯繫與諮詢服務 <em>*</em></label>
-   <p class="privacy">個人資料僅用於本次諮詢聯繫，不會提供給第三方；你可以隨時要求查詢、更正或刪除。<span class="placeholder">（正式上線前請依所屬公司的個資告知範本補齊）</span></p>
+   <label class="agree"><input type="checkbox" id="b-consent" required> 我已閱讀下方「個人資料蒐集告知事項」，並同意提供以上資料用於聯繫與諮詢服務 <em>*</em></label>
+   <details class="privacy notice"><summary>個人資料蒐集告知事項（送出前請閱讀）</summary><ol>
+    <li><b>蒐集者：</b><span class="placeholder">〇〇〇（顧問姓名）</span>。</li>
+    <li><b>蒐集目的：</b>回覆你的預約、安排與進行財務規劃諮詢，以及後續與本次諮詢相關的聯繫。</li>
+    <li><b>個人資料類別：</b>稱呼、LINE ID 或電話、想聊的主題、方便聯絡時段、年齡區間、你填寫的留言，以及你選擇附上的試算結果（可能包含收入、資產、保單等財務資訊）。</li>
+    <li><b>利用期間：</b>自送出日起保存 1 年，期滿即刪除；你也可以隨時要求提前刪除。</li>
+    <li><b>利用地區與對象：</b>僅由蒐集者本人於上述目的範圍內使用，不會出售或提供給其他人。資料透過 Google 提供的雲端服務（Google 試算表與電子郵件）儲存與通知，其主機可能位於中華民國境外。</li>
+    <li><b>利用方式：</b>以電話、LINE、電子郵件等方式與你聯繫，並於諮詢時參考。</li>
+    <li><b>你的權利：</b>依個人資料保護法第 3 條，你可以請求查詢或閱覽、製給複製本、補充或更正、停止蒐集處理或利用，以及刪除你的個人資料，請透過<span class="placeholder">（聯絡方式待提供）</span>與我聯繫。</li>
+    <li><b>不提供的影響：</b>你可以自由決定是否提供；若未提供稱呼與聯絡方式，將無法與你聯繫及安排諮詢。</li>
+   </ol></details>
    <button type="submit" class="btn-gold spaced" id="b-submit">送 出 預 約</button>
    <p class="book-msg" id="b-msg-out" role="status" aria-live="polite"></p>
   </form>
@@ -760,7 +777,7 @@ document.documentElement.classList.add('js');
    var cashTax=estateTax(Math.max(0,A+I-ex-ded)),insEx=3740*W,over=Math.max(0,I-insEx),amt=over>0?Math.max(0,over-750*W)*.2:0;
    $('t-label').textContent='預估遺產稅';$('t-tax').textContent=nf(tax);
    $('t-explain').textContent=tax>0?'遺產淨額 NT$ '+nf(net)+'，依累進稅率計算。':'扣除免稅額與扣除額後沒有應稅遺產，不需繳遺產稅。';
-   $('t-break').innerHTML=row('遺產總額','NT$ '+nf(A))+row('免稅額','－ NT$ '+nf(ex))+row('扣除額（'+[sp?'配偶':'',kids?'子女 '+kids+' 人':'',par?'父母 '+par+' 人':'','喪葬費'].filter(Boolean).join('、')+'）','－ NT$ '+nf(ded))+row('遺產淨額','NT$ '+nf(net))+row('實質稅率',A>0?(tax/A*100).toFixed(1)+'%':'—',1)+(I>0?'<div class="sub">保險特定給付</div>'+row('壽險理賠（不計入遺產）','NT$ '+nf(I))+row('若改以現金留下，遺產稅','NT$ '+nf(cashTax))+row('保險規劃少繳的遺產稅','NT$ '+nf(cashTax-tax),1)+row('最低稅負制免計額度（每戶）','NT$ '+nf(insEx))+(over>0?row('超過額度（計入基本所得）','NT$ '+nf(over))+row('受益人最低稅負（估算）','NT$ '+nf(amt)):row('受益人最低稅負','免計入')):'')}
+   $('t-break').innerHTML=row('遺產總額','NT$ '+nf(A))+row('免稅額','－ NT$ '+nf(ex))+row('扣除額（'+[sp?'配偶':'',kids?'子女 '+kids+' 人':'',par?'父母 '+par+' 人':'','喪葬費'].filter(Boolean).join('、')+'）','－ NT$ '+nf(ded))+row('遺產淨額','NT$ '+nf(net))+row('實質稅率',A>0?(tax/A*100).toFixed(1)+'%':'—',1)+(I>0?'<div class="sub">保險特定給付</div>'+row('壽險理賠（不計入遺產）','NT$ '+nf(I))+row('若改以現金留下，遺產稅','NT$ '+nf(cashTax))+row('兩種方式的稅額差異','NT$ '+nf(cashTax-tax),1)+'<p class="sub-note">此差異僅為稅法計算上的比較，不代表投保建議；以保險規劃傳承時，若有高齡、帶病或躉繳投保等情形，可能依實質課稅原則被計入遺產。</p>'+row('最低稅負制免計額度（每戶）','NT$ '+nf(insEx))+(over>0?row('超過額度（計入基本所得）','NT$ '+nf(over))+row('受益人最低稅負（估算）','NT$ '+nf(amt)):row('受益人最低稅負','免計入')):'')}
   else{var G=Math.max(0,+$('t-gift-amt').value||0)*W,n=Math.max(1,Math.floor(+$('t-gift-years').value||1)),per=G/n,taxN=giftTax(per-244*W)*n,tax1=giftTax(G-244*W);
    $('t-label').textContent='預估贈與稅（分 '+n+' 年）';$('t-tax').textContent=nf(taxN);
    $('t-explain').textContent=n>1?'每年贈與 NT$ '+nf(per)+'，每年扣除 244 萬元免稅額後計稅。':'一次贈與，扣除當年 244 萬元免稅額後計稅。';
